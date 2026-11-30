@@ -9,9 +9,9 @@ import { ProductCard } from '../components/ProductCard';
 import { Recolor } from '../components/Recolor';
 import { AnimatedNumber, ArrowCircle, Button, EASE, Eyebrow, NotchLabel, Reveal, RevealImage, RotatingBadge, SplitText, Tag } from '../components/ui';
 import { PageSEO } from '../components/PageSEO';
-import { PAGE_META } from '../lib/copy';
+import { FAQS, PAGE_META } from '../lib/copy';
 import { faqPage, packagesCatalog } from '../lib/schema';
-import { FAQS } from './About';
+import { opt } from '../lib/img';
 
 const SLIDES = [
   { n: 17, word: 'Contemporary' },
@@ -31,13 +31,18 @@ function Hero() {
 
   useEffect(() => {
     const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), SLIDE_MS);
-    SLIDES.forEach((s) => {
-      const im = new Image();
-      im.src = render(s.n, 'lg');
-    });
     return () => clearInterval(t);
   }, []);
   const next = SLIDES[(i + 1) % SLIDES.length];
+  // Warm only the next slide, a few seconds before it's needed, instead of all four large renders up front
+  // (they used to compete with the first slide and the app code for bandwidth on the first visit).
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const im = new Image();
+      im.src = opt(render(next.n, 'lg'));
+    }, i === 0 ? 2500 : 0);
+    return () => clearTimeout(t);
+  }, [i, next.n]);
 
   return (
     <section ref={ref} className="px-2 pt-[100px] sm:px-4">
@@ -46,7 +51,8 @@ function Hero() {
         <AnimatePresence initial={false}>
           <motion.img
             key={i}
-            src={render(SLIDES[i].n, 'lg')}
+            src={opt(render(SLIDES[i].n, 'lg'))}
+            fetchPriority={i === 0 ? 'high' : 'auto'}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
             initial={{ opacity: 0, scale: 1.15 }}
@@ -96,7 +102,7 @@ function Hero() {
           </div>
           <button onClick={() => setI((v) => (v + 1) % SLIDES.length)} className="relative hidden w-36 shrink-0 cursor-pointer overflow-hidden rounded-[16px] sm:block" aria-label="Next image">
             <AnimatePresence initial={false}>
-              <motion.img key={next.n} src={render(next.n)} alt="" className="absolute inset-0 h-full w-full object-cover" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+              <motion.img key={next.n} src={opt(render(next.n))} alt="" className="absolute inset-0 h-full w-full object-cover" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
             </AnimatePresence>
             <span className="absolute inset-x-2 bottom-2 h-[2px] overflow-hidden rounded bg-white/30">
               <motion.span key={i} className="block h-full origin-left bg-white" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SLIDE_MS / 1000, ease: 'linear' }} />
@@ -118,7 +124,7 @@ function Bento() {
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
         <Reveal>
           <Link to="/projects/residence-01" className="group relative block h-[440px] overflow-hidden rounded-[28px] md:h-[560px]" data-cursor="Open">
-            <img src={render(8, 'lg')} alt="Master bedroom" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
+            <img src={opt(render(8, 'lg'))} alt="Master bedroom" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
             <NotchLabel>
               <Tag className="mb-3 bg-white">INERIM Interior</Tag>
               <p className="text-4xl font-medium leading-[1] md:text-6xl">
@@ -148,7 +154,7 @@ function Bento() {
           </Reveal>
           <Reveal delay={0.2}>
             <Link to="/colour-studio" className="group relative block h-[300px] overflow-hidden rounded-[28px]" data-cursor="Try">
-              <img src={render(1)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-110" />
+              <img src={opt(render(1))} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent" />
               <div className="absolute left-5 top-5 text-white">
                 <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] backdrop-blur">Colour Studio</span>
@@ -224,7 +230,7 @@ function Spaces() {
     r[idx] && (
       <Reveal delay={delay}>
         <Link to={`/projects/${project.slug}`} className={`group relative block overflow-hidden rounded-[24px] ${h}`} data-cursor="Open">
-          <img src={r[idx].images[0]} alt={r[idx].name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />
+          <img src={opt(r[idx].images[0])} alt={r[idx].name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
           <div className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
             <span className="text-xl font-medium tracking-tight md:text-2xl">{r[idx].name}</span>
@@ -406,7 +412,7 @@ function JournalTeaser() {
           <Reveal key={p.id} delay={i * 0.08}>
             <Link to={`/journal/${p.slug}`} className="group block">
               <div className="aspect-[4/3] overflow-hidden rounded-[24px]">
-                <img src={p.cover} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
+                <img src={opt(p.cover)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
               </div>
               <div className="mt-4 flex items-center gap-3 text-xs text-muted">
                 <Tag>{p.category}</Tag>

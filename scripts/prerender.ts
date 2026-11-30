@@ -294,6 +294,55 @@ ${posts.map((p) => `<article><h2>${link(`/journal/${p.slug}`, p.title)}</h2><p>$
   return pages;
 }
 
+/* ------------------------------------------------------------------ preload hints */
+
+// Each page is a lazily loaded chunk (src/App.tsx). Listing the opened page's chunk in its HTML lets the browser fetch
+// it in parallel with the main bundle instead of only after the main bundle has run.
+const PAGE_SOURCE: [RegExp, string][] = [
+  [/^\/$/, 'src/pages/Home.tsx'],
+  [/^\/shop$/, 'src/pages/Shop.tsx'],
+  [/^\/shop\/.+/, 'src/pages/Product.tsx'],
+  [/^\/projects(\/.+)?$/, 'src/pages/Projects.tsx'],
+  [/^\/journal(\/.+)?$/, 'src/pages/Journal.tsx'],
+  [/^\/services$/, 'src/pages/Services.tsx'],
+  [/^\/about$/, 'src/pages/About.tsx'],
+  [/^\/contact$/, 'src/pages/Contact.tsx'],
+  [/^\/partnership$/, 'src/pages/Partnership.tsx'],
+  [/^\/pricing$/, 'src/pages/Pricing.tsx'],
+  [/^\/colour-studio$/, 'src/pages/ColourStudio.tsx'],
+  [/^\/quote$/, 'src/pages/Quote.tsx'],
+];
+
+type ManifestChunk = { file: string; isEntry?: boolean; imports?: string[]; css?: string[] };
+const manifestPath = path.join(dist, '.vite', 'manifest.json');
+
+function preloadTags(p: Page, manifest: Record<string, ManifestChunk>): string {
+  const tags: string[] = [];
+  // Home: start the first hero slide (the largest thing on screen) straight away instead of after the app has run.
+  const hero = '/designs/d17.jpg.avif';
+  if (p.path === '/' && fs.existsSync(path.join(dist, hero))) {
+    tags.push(`<link rel="preload" as="image" href="${hero}" type="image/avif" fetchpriority="high" />`);
+  }
+  const key = PAGE_SOURCE.find(([re]) => re.test(p.path))?.[1];
+  if (!key || !manifest[key]) {
+    console.warn(`[prerender] no page chunk found for ${p.path}`);
+    return tags.join('\n    ');
+  }
+  const files = new Set<string>();
+  const styles = new Set<string>();
+  const walk = (k: string) => {
+    const c = manifest[k];
+    if (!c || c.isEntry || files.has(c.file)) return;
+    files.add(c.file);
+    c.css?.forEach((f) => styles.add(f));
+    c.imports?.forEach(walk);
+  };
+  walk(key);
+  for (const f of styles) tags.push(`<link rel="stylesheet" crossorigin href="/${f}" />`);
+  for (const f of files) tags.push(`<link rel="modulepreload" crossorigin href="/${f}" />`);
+  return tags.join('\n    ');
+}
+
 /* ------------------------------------------------------------------ render */
 
 function renderHead(p: Page, c: Content) {
@@ -325,11 +374,17 @@ async function main() {
   const template = fs.readFileSync(templatePath, 'utf8');
   if (!template.includes('<!--seo:start-->') || !template.includes('<!--content:start-->')) throw new Error('index.html is missing the seo/content markers.');
 
+  if (!template.includes('</head>')) throw new Error('index.html is missing </head>.');
+  if (!fs.existsSync(manifestPath)) throw new Error('dist/.vite/manifest.json missing (build.manifest must be on in vite.config.ts).');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as Record<string, ManifestChunk>;
+
   const { content, source } = await loadContent();
   const pages = buildPages(content);
 
   for (const p of pages) {
+    const preload = preloadTags(p, manifest);
     const html = template
+      .replace('</head>', preload ? `  ${preload}\n  </head>` : '</head>')
       .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n    ${renderHead(p, content)}<!--seo:end-->`)
       .replace(/<!--content:start-->[\s\S]*?<!--content:end-->/, `<!--content:start-->\n${nav()}\n<main>\n${p.body}\n</main>\n${footer(content)}\n<!--content:end-->`);
     const file = p.path === '/' ? path.join(dist, 'index.html') : path.join(dist, `${p.path.slice(1)}.html`);
@@ -346,6 +401,8 @@ ${indexable.map((p) => `  <url>\n    <loc>${SITE}${p.path}</loc>\n    <lastmod>$
 `;
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
   fs.writeFileSync(path.join(root, 'public', 'sitemap.xml'), sitemap, 'utf8');
+  // The manifest is only needed here; don't publish it.
+  fs.rmSync(path.join(dist, '.vite'), { recursive: true, force: true });
   console.log(`[prerender] ${pages.length} pages + sitemap (${indexable.length} URLs) from ${source}`);
 }
 

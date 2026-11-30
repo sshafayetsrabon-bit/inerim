@@ -1,4 +1,5 @@
 import React from 'react';
+import { opt } from '../lib/img';
 
 export interface RecolorLayer {
   mask: string;
@@ -32,7 +33,7 @@ const g = (v: number) => {
 export function Recolor({ src, alt, layers, className = '', imgClassName = '' }: { src: string; alt: string; layers: RecolorLayer[]; className?: string; imgClassName?: string }) {
   return (
     <div className={`relative isolate ${className}`}>
-      <img src={src} alt={alt} className={`block h-full w-full object-cover ${imgClassName}`} draggable={false} />
+      <img src={opt(src)} alt={alt} className={`block h-full w-full object-cover ${imgClassName}`} draggable={false} />
       {layers.map((l) => {
         const maskStyle: React.CSSProperties = {
           WebkitMaskImage: `url(${l.mask})`,

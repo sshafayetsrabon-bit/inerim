@@ -8,6 +8,7 @@ import { useStore } from '../lib/store';
 import { render } from '../lib/seed';
 import { Cursor } from './Cursor';
 import { EASE, Magnetic, lenis, whatsappLink } from './ui';
+import { opt } from '../lib/img';
 
 export const NAV = [
   { to: '/projects', label: 'Projects' },
@@ -187,7 +188,7 @@ export function Footer() {
           </div>
         </div>
         <div className="relative hidden overflow-hidden rounded-[24px] md:block">
-          <img src={render(25)} alt="" loading="lazy" className="h-full max-h-[320px] w-full object-cover" />
+          <img src={opt(render(25))} alt="" loading="lazy" className="h-full max-h-[320px] w-full object-cover" />
         </div>
       </div>
 
@@ -288,10 +289,9 @@ function FrozenOutlet() {
 /** Teal curtain that wipes over the screen between pages. */
 // The reveal half of the curtain only plays when arriving from another page, not on the first visit
 // (the first visit already has the loading splash; a teal flash after it looks like a glitch).
-const appStart = typeof performance !== 'undefined' ? performance.now() : 0;
-
-function Curtain() {
-  const [reveal] = useState(() => performance.now() - appStart > 1200);
+// `since` is when the layout first appeared, i.e. when the first page's code had finished loading.
+function Curtain({ since }: { since: number }) {
+  const [reveal] = useState(() => performance.now() - since > 1200);
   return (
     <>
       <motion.div
@@ -315,6 +315,7 @@ function Curtain() {
 export function SiteLayout() {
   const loc = useLocation();
   const s = useSettings();
+  const [shownAt] = useState(() => performance.now());
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -340,7 +341,7 @@ export function SiteLayout() {
       <Nav />
       <AnimatePresence mode="wait" onExitComplete={() => (lenis() ? lenis()!.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0))}>
         <motion.div key={loc.pathname}>
-          <Curtain />
+          <Curtain since={shownAt} />
           <main className="min-h-screen">
             <FrozenOutlet />
           </main>

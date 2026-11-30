@@ -11,6 +11,7 @@ import { Button, EASE, Reveal, Swatch, priceLabel, swatchStyle, whatsappLink } f
 import NotFound from './NotFound';
 import { PageSEO } from '../components/PageSEO';
 import { breadcrumbs, productLd } from '../lib/schema';
+import { opt } from '../lib/img';
 
 export default function ProductPage() {
   const { slug } = useParams();
@@ -57,7 +58,7 @@ export default function ProductPage() {
                         layers={[{ mask: product.mask!, color: f?.hex ?? null, baseLum: product.maskLum ?? 0.45 }]}
                       />
                     ) : (
-                      <img src={product.images[img]} alt={product.name} className="h-full w-full object-cover" />
+                      <img src={opt(product.images[img])} alt={product.name} className="h-full w-full object-cover" />
                     )}
                   </motion.div>
                 ) : (
@@ -83,7 +84,7 @@ export default function ProductPage() {
               <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
                 {product.images.map((src, i) => (
                   <button key={src} onClick={() => setImg(i)} className={`h-20 w-24 cursor-pointer overflow-hidden rounded-xl transition-opacity ${i === img ? 'ring-2 ring-teal' : 'opacity-60 hover:opacity-100'}`}>
-                    <img src={src} alt="" className="h-full w-full object-cover" />
+                    <img src={opt(src)} alt="" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>

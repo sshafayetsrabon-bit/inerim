@@ -4,6 +4,7 @@ import { Heart, Plus } from 'lucide-react';
 import type { Product } from '../lib/types';
 import { useStore } from '../lib/store';
 import { EASE, MaterialStack, priceLabel, swatchStyle } from './ui';
+import { opt } from '../lib/img';
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const { toggleWish, wishlist, addToQuote } = useStore();
@@ -23,8 +24,8 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         <Link to={`/shop/${product.slug}`} data-cursor="View" className="absolute inset-0">
           {a ? (
             <>
-              <img src={a} alt={product.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
-              {b && <img src={b} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100" />}
+              <img src={opt(a)} alt={product.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
+              {b && <img src={opt(b)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100" />}
             </>
           ) : (
             <MaterialStack finishes={product.finishes} />

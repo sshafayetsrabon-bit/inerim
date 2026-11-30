@@ -8,6 +8,7 @@ import NotFound from './NotFound';
 import { PageSEO } from '../components/PageSEO';
 import { PAGE_META } from '../lib/copy';
 import { breadcrumbs, projectLd } from '../lib/schema';
+import { opt } from '../lib/img';
 
 export function ProjectsPage() {
   const { content } = useContent();
@@ -53,7 +54,7 @@ export function ProjectsPage() {
                   <Reveal key={r.name} delay={i * 0.05} className="shrink-0">
                     <Link to={`/projects/${p.slug}#room-${i}`} className="group block w-60">
                       <div className="h-40 overflow-hidden rounded-2xl">
-                        <img src={r.images[0]} alt={r.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        <img src={opt(r.images[0])} alt={r.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                       </div>
                       <p className="mt-2 text-sm font-medium">{r.name}</p>
                     </Link>
@@ -103,7 +104,7 @@ export function ProjectDetail() {
       <PageSEO title={project.title} description={project.summary} path={`/projects/${project.slug}`} image={project.cover} ld={() => [projectLd(project), breadcrumbs([['Home', '/'], ['Projects', '/projects'], [project.title, `/projects/${project.slug}`]])]} />
       <section className="px-2 pt-[100px] sm:px-4">
         <div className="relative h-[80svh] min-h-[480px] overflow-hidden rounded-[32px]">
-          <motion.img style={{ y: heroY }} src={project.cover} alt={project.title} className="h-[120%] w-full object-cover" />
+          <motion.img style={{ y: heroY }} src={opt(project.cover)} alt={project.title} className="h-[120%] w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-12">
             <Link to="/projects" className="mb-6 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
@@ -150,7 +151,7 @@ export function ProjectDetail() {
             {r.images.map((src, i) => (
               <Reveal key={src} delay={(i % 2) * 0.08} className={i % 3 === 0 ? 'col-span-2' : ''}>
                 <button onClick={() => setBox({ images: r.images, i, title: r.name })} className="group block w-full cursor-pointer overflow-hidden rounded-[24px]" data-cursor="View">
-                  <img src={src} alt={r.name} loading="lazy" className={`w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105 ${i % 3 === 0 ? 'aspect-[16/10]' : 'aspect-square'}`} />
+                  <img src={opt(src)} alt={r.name} loading="lazy" className={`w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105 ${i % 3 === 0 ? 'aspect-[16/10]' : 'aspect-square'}`} />
                 </button>
               </Reveal>
             ))}
@@ -205,7 +206,7 @@ function Lightbox({ box, setBox }: { box: { images: string[]; i: number; title: 
             <AnimatePresence mode="wait">
               <motion.img
                 key={box.images[box.i]}
-                src={box.images[box.i]}
+                src={opt(box.images[box.i])}
                 alt=""
                 className="max-h-[80vh] max-w-full rounded-[20px] object-contain"
                 initial={{ opacity: 0, scale: 0.96 }}

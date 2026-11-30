@@ -9,6 +9,7 @@ import NotFound from './NotFound';
 import { PageSEO } from '../components/PageSEO';
 import { PAGE_META } from '../lib/copy';
 import { articleLd, breadcrumbs } from '../lib/schema';
+import { opt } from '../lib/img';
 
 const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -41,7 +42,7 @@ export function JournalPage() {
             {lead && (
               <Link to={`/journal/${lead.slug}`} className="group mb-16 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
                 <div className="aspect-[16/10] overflow-hidden rounded-[28px]">
-                  <img src={lead.cover} alt="" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
+                  <img src={opt(lead.cover)} alt="" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                 </div>
                 <div>
                   <div className="flex items-center gap-3 text-sm text-muted">
@@ -60,7 +61,7 @@ export function JournalPage() {
                 <Reveal key={p.id} delay={i * 0.06}>
                   <Link to={`/journal/${p.slug}`} className="group block">
                     <div className="aspect-[4/3] overflow-hidden rounded-[24px]">
-                      <img src={p.cover} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
+                      <img src={opt(p.cover)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                     </div>
                     <div className="mt-4 flex items-center gap-3 text-xs text-muted">
                       <Tag>{p.category}</Tag> {p.readMinutes} min read
@@ -107,7 +108,7 @@ export function PostPage() {
         <p className="mx-auto mt-6 max-w-xl text-lg text-muted">{post.excerpt}</p>
       </header>
       <motion.div initial={{ clipPath: 'inset(20% 10% 0% 10% round 32px)' }} animate={{ clipPath: 'inset(0% 0% 0% 0% round 32px)' }} transition={{ duration: 1.4, ease: EASE, delay: 0.2 }} className="mx-auto mt-14 max-w-[1200px] px-4 sm:px-8">
-        <img src={post.cover} alt="" className="aspect-[16/8] w-full rounded-[32px] object-cover" />
+        <img src={opt(post.cover)} alt="" className="aspect-[16/8] w-full rounded-[32px] object-cover" />
       </motion.div>
       <div className="mx-auto grid max-w-[1100px] gap-10 px-4 py-20 sm:px-8 md:grid-cols-[180px_1fr]">
         <aside className="space-y-3 text-sm md:sticky md:top-28 md:self-start">
@@ -151,7 +152,7 @@ export function PostPage() {
           <div className="grid gap-6 md:grid-cols-2">
             {more.map((p) => (
               <Link key={p.id} to={`/journal/${p.slug}`} className="group flex gap-4 rounded-[24px] bg-white p-3">
-                <img src={p.cover} alt="" loading="lazy" className="h-28 w-36 shrink-0 rounded-2xl object-cover" />
+                <img src={opt(p.cover)} alt="" loading="lazy" className="h-28 w-36 shrink-0 rounded-2xl object-cover" />
                 <div className="py-2">
                   <p className="text-xs text-muted">{p.category}</p>
                   <p className="mt-1 font-medium leading-snug group-hover:text-teal">{p.title}</p>

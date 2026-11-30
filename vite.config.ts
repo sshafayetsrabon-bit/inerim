@@ -15,6 +15,8 @@ export default defineConfig(() => {
       },
     },
     build: {
+      // Read by scripts/prerender.ts to add <link rel="modulepreload"> for each page's own chunk (deleted afterwards).
+      manifest: true,
       rollupOptions: {
         output: {
           manualChunks: (id: string) => (id.includes('node_modules/marked') || id.includes('node_modules/dompurify') ? 'markdown' : undefined),

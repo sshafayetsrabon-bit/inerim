@@ -204,7 +204,21 @@ switch ($route) {
     case 'content':
         $res = [];
         foreach (COLLECTIONS as $c) $res[$c] = read_json(path($c));
-        out($res);
+        // Browsers may keep a copy but must check it's still current on every visit (no stale content after an edit
+        // in /admin). If nothing changed, the reply is an empty 304 instead of the whole content.
+        $json = json_encode($res, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $etag = '"' . md5($json) . '"';
+        header('Cache-Control: no-cache');
+        header('ETag: ' . $etag);
+        // Compression on the server can turn "x" into W/"x" or "x-gzip"; treat those as the same version.
+        $seen = array_map(fn ($t) => preg_replace(['~^W/~', '~-(gzip|br|deflate)"$~'], ['', '"'], trim($t)), explode(',', $_SERVER['HTTP_IF_NONE_MATCH'] ?? ''));
+        if (in_array($etag, $seen, true)) {
+            http_response_code(304);
+            exit;
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        echo $json;
+        exit;
 
     case 'status':
         out(['setup' => empty(config()['hash']), 'authed' => token_valid()]);

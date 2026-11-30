@@ -6,6 +6,7 @@ import { Button, Eyebrow, PageHeader, Reveal, SplitText } from '../components/ui
 import { PageSEO } from '../components/PageSEO';
 import { breadcrumbs } from '../lib/schema';
 import { SERVICE_GROUPS as GROUPS, SIGNATURE_ELEMENTS as ELEMENTS, PAGE_META } from '../lib/copy';
+import { opt } from '../lib/img';
 
 
 
@@ -35,7 +36,7 @@ function StackCard({ g, i, total }: { g: (typeof GROUPS)[number]; i: number; tot
           </ul>
         </div>
         <div className="relative hidden md:block">
-          <img src={g.image} alt={g.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={opt(g.image)} alt={g.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         </div>
       </motion.div>
     </div>
@@ -75,7 +76,7 @@ export default function Services() {
         ].map((s, i) => (
           <Reveal key={s.t} delay={i * 0.1}>
             <div className="group relative h-full min-h-[440px] overflow-hidden rounded-[32px] p-8 text-white md:p-12">
-              <img src={s.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-105" />
+              <img src={opt(s.img)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
               <div className="relative flex h-full flex-col justify-between">
                 <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-xs backdrop-blur">{s.tag}</span>

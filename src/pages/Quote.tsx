@@ -6,6 +6,7 @@ import { useStore } from '../lib/store';
 import { Chips, Field, Honeypot, SentPanel, useInquiry } from '../components/Form';
 import { Button, EASE, PageHeader, formatBDT } from '../components/ui';
 import { PageSEO } from '../components/PageSEO';
+import { opt } from '../lib/img';
 
 const NEEDS = ['Supply only', 'Supply & installation', 'Not sure yet'] as const;
 
@@ -69,7 +70,7 @@ export default function Quote() {
                     <div className="flex flex-col gap-3 border-b border-line py-4 last:border-0 sm:flex-row sm:items-center sm:gap-4">
                       <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
                         <Link to={`/shop/${q.slug}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-sand sm:h-20 sm:w-20">
-                          {q.image && <img src={q.image} alt="" className="h-full w-full object-cover" />}
+                          {q.image && <img src={opt(q.image)} alt="" className="h-full w-full object-cover" />}
                         </Link>
                         <div className="min-w-0 flex-1">
                           <Link to={`/shop/${q.slug}`} className="block truncate font-medium hover:text-teal">

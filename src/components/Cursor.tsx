@@ -14,9 +14,12 @@ export function Cursor() {
 
   useEffect(() => {
     if (touch) return;
+    // Position follows every move; the hover state only needs checking when the pointer enters a new element.
     const move = (e: PointerEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
+    };
+    const over = (e: PointerEvent) => {
       const t = e.target as HTMLElement;
       const lab = t.closest<HTMLElement>('[data-cursor]');
       if (lab) {
@@ -25,8 +28,12 @@ export function Cursor() {
       } else if (t.closest('a,button,input,label,[role=button]')) setMode('link');
       else setMode('default');
     };
-    window.addEventListener('pointermove', move);
-    return () => window.removeEventListener('pointermove', move);
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerover', over, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerover', over);
+    };
   }, [touch]);
 
   if (touch) return null;

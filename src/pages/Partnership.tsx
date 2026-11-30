@@ -7,6 +7,7 @@ import { Button, EASE, Eyebrow, PageHeader, Reveal, RevealImage, SplitText } fro
 import { PageSEO } from '../components/PageSEO';
 import { breadcrumbs } from '../lib/schema';
 import { PARTNER_TYPES, PAGE_META } from '../lib/copy';
+import { opt } from '../lib/img';
 
 const ICONS = [Compass, Building2, Store, Hammer];
 const TYPES = PARTNER_TYPES.map((t, i) => ({ ...t, icon: ICONS[i] }));
@@ -48,7 +49,7 @@ export default function Partnership() {
           <div className="relative min-h-[460px] overflow-hidden rounded-[28px]">
             <AnimatePresence mode="wait">
               <motion.div key={t.id} className="absolute inset-0" initial={{ clipPath: 'inset(0 0 0 100%)' }} animate={{ clipPath: 'inset(0 0 0 0%)' }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: EASE }}>
-                <img src={t.image} alt="" className="h-full w-full object-cover" />
+                <img src={opt(t.image)} alt="" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
                   <p className="text-sm text-white/70">What we offer</p>

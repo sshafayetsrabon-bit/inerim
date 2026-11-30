@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { animate, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import type { Finish } from '../lib/types';
+import { opt } from '../lib/img';
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -99,7 +100,7 @@ export function RevealImage({
       transition={{ duration: 1.3, ease: EASE, delay }}
     >
       <motion.img
-        src={src}
+        src={opt(src)}
         alt={alt}
         loading="lazy"
         style={{ y, scale: 1 + parallax / 50 }}

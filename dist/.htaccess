@@ -1,4 +1,8 @@
 Options -MultiViews -Indexes
+
+# AVIF copies of the photos (scripts/optimize-images.ts); some servers don't know this type yet.
+AddType image/avif .avif
+AddType font/woff2 .woff2
 # /shop is both a page (shop.html) and a folder (shop/<product>.html): don't auto-append slashes.
 DirectorySlash Off
 DirectoryIndex index.html
@@ -50,6 +54,7 @@ DirectoryIndex index.html
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

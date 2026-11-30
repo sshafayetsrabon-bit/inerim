@@ -5,6 +5,7 @@ import { Faq, FAQS } from './About';
 import { PageSEO } from '../components/PageSEO';
 import { PAGE_META } from '../lib/copy';
 import { breadcrumbs, faqPage, packagesCatalog } from '../lib/schema';
+import { opt } from '../lib/img';
 
 export default function Pricing() {
   const s = useSettings();
@@ -27,7 +28,7 @@ export default function Pricing() {
           {s.packages.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
               <div className={`group relative flex h-[460px] flex-col justify-between overflow-hidden rounded-[28px] p-7 ${i === 3 ? 'text-white' : ''}`}>
-                <img src={p.image} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-110 ${i === 3 ? '' : 'opacity-0 group-hover:opacity-25'}`} />
+                <img src={opt(p.image)} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-110 ${i === 3 ? '' : 'opacity-0 group-hover:opacity-25'}`} />
                 <div className={`absolute inset-0 ${i === 3 ? 'bg-gradient-to-t from-black/85 to-black/30' : 'bg-white/90'}`} />
                 <div className="relative">
                   <p className={`text-sm ${i === 3 ? 'text-white/70' : 'text-muted'}`}>{p.tone}</p>
