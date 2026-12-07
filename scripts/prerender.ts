@@ -18,6 +18,7 @@ import { SEED } from '../src/lib/seed';
 import type { Content } from '../src/lib/types';
 import { FAQS, PAGE_META, PAIN, PARTNER_TYPES, PROCESS, QC, SERVICE_GROUPS, SIGNATURE_ELEMENTS } from '../src/lib/copy';
 import { SCENES } from '../src/lib/scenes.generated';
+import { phoneList, telHref } from '../src/lib/contact';
 import { SITE, articleLd, breadcrumbs, business, faqPage, graph, packagesCatalog, pageTitle, productLd, projectLd } from '../src/lib/schema';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -91,7 +92,7 @@ function nav() {
 
 function footer(c: Content) {
   const s = c.settings;
-  return `<footer><h2>Contact INERIM Interior</h2><p>${esc(s.address)}. Phone and WhatsApp: ${link(`tel:+${s.whatsapp}`, s.phone)}. Email: ${link(`mailto:${s.email}`, s.email)}. ${esc(s.hours)}.</p><p>${link('/contact', 'Book a consultation')} · ${link('/pricing', 'Calculate your price')} · ${link('/shop', 'Visit the shop')}</p></footer>`;
+  return `<footer><h2>Contact INERIM Interior</h2><p>${esc(s.address)}. Phone and WhatsApp: ${phoneList(s).map((p) => link(telHref(p), p)).join(', ')}. Email: ${link(`mailto:${s.email}`, s.email)}. ${esc(s.hours)}.</p><p>${link('/contact', 'Book a consultation')} · ${link('/pricing', 'Calculate your price')} · ${link('/shop', 'Visit the shop')}</p></footer>`;
 }
 
 const faqHtml = (items: string[][]) => `<section><h2>Frequently asked questions</h2>${items.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>`;

@@ -132,7 +132,7 @@ export const PAGE_META = {
   },
   contact: {
     title: 'Book a consultation',
-    description: 'Book a studio meeting, site visit or video call with INERIM Interior in Dhaka. Call or WhatsApp +88 01603-000411, or send your project details online.',
+    description: 'Book a studio meeting, site visit or video call with INERIM Interior in Dhaka. Call or WhatsApp us, or send your project details online.',
   },
   partnership: {
     title: 'Partnership for architects & dealers',

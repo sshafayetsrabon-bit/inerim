@@ -9,6 +9,7 @@ import { render } from '../lib/seed';
 import { Cursor } from './Cursor';
 import { EASE, Magnetic, lenis, whatsappLink } from './ui';
 import { opt } from '../lib/img';
+import { phoneList, telHref } from '../lib/contact';
 
 export const NAV = [
   { to: '/projects', label: 'Projects' },
@@ -211,9 +212,11 @@ export function Footer() {
           <p className="mb-4 font-medium">Contact</p>
           <ul className="space-y-2.5 text-white/55">
             <li>
-              <a href={`tel:+${s.whatsapp}`} className="hover:text-white">
-                {s.phone}
-              </a>
+              {phoneList(s).map((p, i) => (
+                <a key={p} href={telHref(p)} className="block hover:text-white">
+                  {p}
+                </a>
+              ))}
             </li>
             <li>
               <a href={`mailto:${s.email}`} className="hover:text-white">

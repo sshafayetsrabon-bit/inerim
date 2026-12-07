@@ -1,6 +1,7 @@
 // Schema.org structured data built from live CMS content, so search engines see exactly what the site says.
 // Keep claims factual: no guarantees, warranties or timelines that INERIM has not confirmed in writing.
 import type { Post, Product, Project, Settings } from './types';
+import { GBP_MAPS_URL, e164, phoneList } from './contact';
 
 export const SITE = 'https://inerimbd.com';
 
@@ -18,9 +19,11 @@ export const business = (s: Settings) => ({
   url: SITE,
   logo: `${SITE}/logo.jpg`,
   image: `${SITE}/designs/d17.jpg`,
-  telephone: s.phone,
+  telephone: phoneList(s).map(e164),
   email: s.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  // Address as shown on the verified Google Business Profile.
+  address: { '@type': 'PostalAddress', streetAddress: 'H-71 (2nd Floor), Amtoli, Mohakhali', addressLocality: 'Dhaka', postalCode: '1212', addressCountry: 'BD' },
+  hasMap: GBP_MAPS_URL,
   areaServed: { '@type': 'Country', name: 'Bangladesh' },
   priceRange: `৳${Math.min(...s.packages.map((p) => p.rate)).toLocaleString('en-IN')}–৳${Math.max(...s.packages.map((p) => p.rate)).toLocaleString('en-IN')} per sq ft`,
   sameAs: [s.facebook, s.instagram, s.youtube].filter(Boolean),

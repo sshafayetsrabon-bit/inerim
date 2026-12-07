@@ -454,14 +454,14 @@ export const SEED_COLOURS: Colour[] = [
 ].map(([name, hex, family]) => ({ id: name.toLowerCase().replace(/\W+/g, '-'), name, hex, family }));
 
 export const SEED_SETTINGS: Settings = {
-  phone: '+88 01603-000411',
-  whatsapp: '8801603000411',
-  email: 'hello@inerimbd.com',
-  address: 'Dhaka, Bangladesh',
+  phone: '+88 0163 242 0060,+880 177 617 0582',
+  whatsapp: '8801632420060',
+  email: 'ineriminterior@gmail.com',
+  address: 'H-71 (Second Floor), Amtoli, Mohakhali, Dhaka, Bangladesh',
   hours: 'Sat – Thu, 10am – 7pm',
-  facebook: '',
-  instagram: '',
-  youtube: '',
+  facebook: 'https://www.facebook.com/Ineriminterior',
+  instagram: 'https://www.instagram.com/ineriminterior',
+  youtube: 'https://youtube.com/@ineriminterior',
   announcement: 'Packages from ৳1,350/sft. See your price instantly with our calculator.',
   packages: [
     { id: 'essential', name: 'Essential', rate: 1350, tone: 'Smart & functional', bestFor: 'First homes and practical makeovers that need clean, modern, hard-working interiors.', image: render(3) },

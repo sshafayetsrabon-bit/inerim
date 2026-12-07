@@ -9,6 +9,7 @@ import { Button, PageHeader, Reveal, formatBDT, whatsappLink } from '../componen
 import { PageSEO } from '../components/PageSEO';
 import { PAGE_META } from '../lib/copy';
 import { breadcrumbs } from '../lib/schema';
+import { GBP_MAPS_URL, mapEmbedSrc, primaryTel } from '../lib/contact';
 
 const MEETING = ['Studio meeting', 'Site visit', 'Video call', 'Phone call'] as const;
 const WINDOWS = ['Morning', 'Afternoon', 'Evening'] as const;
@@ -43,10 +44,10 @@ export default function Contact() {
     (f.notes ? `\nNotes: ${f.notes}` : '');
 
   const contacts = [
-    { icon: Phone, label: 'Call', value: s.phone, href: `tel:+${s.whatsapp}` },
+    { icon: Phone, label: 'Call', value: s.phone.split(',').map((p) => p.trim()).join(' · '), href: primaryTel(s) },
     { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with us', href: whatsappLink(s.whatsapp, 'Hi INERIM!') },
     { icon: Mail, label: 'Email', value: s.email, href: `mailto:${s.email}` },
-    { icon: MapPin, label: 'Studio', value: s.address },
+    { icon: MapPin, label: 'Studio · Get directions', value: s.address, href: GBP_MAPS_URL },
     { icon: Clock, label: 'Hours', value: s.hours },
   ];
 
@@ -80,6 +81,15 @@ export default function Contact() {
               </Reveal>
             );
           })}
+          <div className="overflow-hidden rounded-[24px] bg-white">
+            <iframe
+              title="INERIM Interior on Google Maps"
+              src={mapEmbedSrc(s.address)}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block h-64 w-full border-0"
+            />
+          </div>
           <p className="px-2 pt-2 text-xs leading-relaxed text-muted">
             Any visit or measurement fee is confirmed with you before the visit. “Swagatom INERIM Interior-e, jekhane protiti space pay ekta notun
             porichoy.”
