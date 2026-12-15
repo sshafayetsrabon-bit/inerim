@@ -4,12 +4,14 @@ import { animate, motion, useInView, useMotionValue, useScroll, useSpring, useTr
 import { ArrowUpRight } from 'lucide-react';
 import type { Finish } from '../lib/types';
 import { opt } from '../lib/img';
+import { intlDigits } from '../lib/contact';
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
 export const formatBDT = (n: number) => '৳' + Math.round(n).toLocaleString('en-IN');
 export const priceLabel = (price: number | null, unit: string) => (price == null ? 'Price on request' : `${formatBDT(price)} / ${unit}`);
-export const whatsappLink = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+// wa.me needs bare international digits; the CMS number may contain spaces or a leading 0 ("880 163 242 0060").
+export const whatsappLink = (number: string, text: string) => `https://wa.me/${intlDigits(number)}?text=${encodeURIComponent(text)}`;
 
 type Lenisish = { scrollTo: (t: Element | number, o?: object) => void; stop: () => void; start: () => void };
 export const lenis = () => (window as unknown as { lenis?: Lenisish }).lenis;

@@ -399,6 +399,8 @@ function Collection({
     let rec: Rec = { ...r };
     delete rec.sample;
     if (slugKey && !rec.slug) rec.slug = slugify(String(rec[titleKey] || 'item'));
+    // slugify keeps only English letters and digits, so a Bangla title gives an empty slug and the item would have no page.
+    if (slugKey && !rec.slug) return alert('Please type a URL slug in English letters (for example: siraj-residence). It becomes the page address.');
     if (!rec.id) rec.id = (slugKey ? String(rec.slug) : slugify(String(rec[titleKey]))) || `item-${Date.now()}`;
     if (slugKey && items.some((x) => x.slug === rec.slug && x.id !== (isNew ? '__new' : r.id))) return alert('Another item already uses this URL slug. Please change it.');
     if (isNew && items.some((x) => x.id === rec.id)) rec = { ...rec, id: `${rec.id}-${Date.now().toString(36)}` };

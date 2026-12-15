@@ -29,6 +29,14 @@
       .boot b { font-size: 28px; font-weight: 600; letter-spacing: -0.06em; animation: boot 1.4s ease-in-out infinite; }
       .boot i { font-style: normal; color: #0b7875; }
       @keyframes boot { 0%, 100% { opacity: 0.35 } 50% { opacity: 1 } }
+      /* On a slow connection the app can take a while: after a few seconds, offer direct contact instead of only a logo. */
+      .boot { flex-direction: column; gap: 22px; padding: 0 24px; text-align: center; }
+      .boot-slow { display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 15px; line-height: 1.5; color: #6b665f; opacity: 0; animation: boot-in 0.6s ease 3s forwards; }
+      .boot-slow p { margin: 0; max-width: 300px; }
+      .boot-slow span { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      .boot-slow a { padding: 11px 22px; border-radius: 999px; background: #171614; color: #fff; font-weight: 500; text-decoration: none; }
+      .boot-slow a + a { background: #0b7875; }
+      @keyframes boot-in { to { opacity: 1 } }
       /* Page content for crawlers and screen readers; shown visually only when JavaScript is off. */
       .prerender { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
     </style>
@@ -42,7 +50,7 @@
   </head>
   <body>
     <div id="root">
-      <div class="boot" aria-hidden="true"><b>INERIM<i>.</i></b></div>
+      <div class="boot"><b aria-hidden="true">INERIM<i>.</i></b><!--boot:start--><!--boot:end--></div>
       <div class="prerender">
         <!--content:start-->
         <header>

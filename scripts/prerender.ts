@@ -18,7 +18,7 @@ import { SEED } from '../src/lib/seed';
 import type { Content } from '../src/lib/types';
 import { FAQS, PAGE_META, PAIN, PARTNER_TYPES, PROCESS, QC, SERVICE_GROUPS, SIGNATURE_ELEMENTS } from '../src/lib/copy';
 import { SCENES } from '../src/lib/scenes.generated';
-import { phoneList, telHref } from '../src/lib/contact';
+import { intlDigits, phoneList, telHref } from '../src/lib/contact';
 import { SITE, articleLd, breadcrumbs, business, faqPage, graph, packagesCatalog, pageTitle, productLd, projectLd } from '../src/lib/schema';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,7 +34,11 @@ const taka = (n: number) => `৳${n.toLocaleString('en-IN')}`;
 const md = (s: string) => marked.parse(s || '', { async: false }) as string;
 const link = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
 const list = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
-const img = (src: string, alt: string) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" width="800" height="600" />`;
+/** Local photos offer the AVIF copy first (the same file the hero preload fetches), so browsers don't also download the JPEG. */
+const img = (src: string, alt: string) => {
+  const tag = `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" width="800" height="600" />`;
+  return /^\/(designs|products)\/.+\.jpe?g$/i.test(src) ? `<picture><source srcset="${esc(src)}.avif" type="image/avif" />${tag}</picture>` : tag;
+};
 
 async function loadContent(): Promise<{ content: Content; source: string }> {
   try {
@@ -108,10 +112,17 @@ const servicesHtml = () =>
 
 const processHtml = () => `<section><h2>How we work</h2><ol>${PROCESS.map(([t, d]) => `<li><strong>${esc(t)}.</strong> ${esc(d)}</li>`).join('')}</ol></section>`;
 
+/** Items without a URL slug have no page; leave them out (and say so) instead of writing e.g. dist/projects/.html. */
+function withSlug<T extends { slug: string }>(kind: string, items: T[], name: (x: T) => string): T[] {
+  const ok = items.filter((x) => x.slug?.trim());
+  for (const x of items) if (!ok.includes(x)) console.warn(`  ! skipped ${kind} "${name(x)}": it has no URL slug (set one in /admin)`);
+  return ok;
+}
+
 function buildPages(c: Content): Page[] {
-  const products = c.products;
-  const posts = c.posts.filter((p) => p.published).sort((a, b) => b.date.localeCompare(a.date));
-  const projects = c.projects;
+  const products = withSlug('product', c.products, (p) => p.name);
+  const posts = withSlug('post', c.posts, (p) => p.title).filter((p) => p.published).sort((a, b) => b.date.localeCompare(a.date));
+  const projects = withSlug('project', c.projects, (p) => p.title);
   const cats = [...new Set(products.map((p) => p.category))];
   const pages: Page[] = [];
 
@@ -369,6 +380,13 @@ function renderHead(p: Page, c: Content) {
     `;
 }
 
+/** Call / WhatsApp links on the loading screen, shown after a few seconds so a slow connection still reaches us. */
+function bootContact(c: Content): string {
+  const tel = phoneList(c.settings)[0] ?? c.settings.whatsapp;
+  const wa = intlDigits(c.settings.whatsapp || tel || '');
+  return `<div class="boot-slow"><p>Loading on a slow connection. You can also reach us directly:</p><span><a href="${esc(telHref(tel))}">Call us</a>${wa ? `<a href="https://wa.me/${wa}?text=${encodeURIComponent('Hi INERIM!')}">WhatsApp</a>` : ''}</span></div>`;
+}
+
 async function main() {
   const templatePath = path.join(dist, 'index.html');
   if (!fs.existsSync(templatePath)) throw new Error('Run vite build first (dist/index.html missing).');
@@ -387,7 +405,8 @@ async function main() {
     const html = template
       .replace('</head>', preload ? `  ${preload}\n  </head>` : '</head>')
       .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n    ${renderHead(p, content)}<!--seo:end-->`)
-      .replace(/<!--content:start-->[\s\S]*?<!--content:end-->/, `<!--content:start-->\n${nav()}\n<main>\n${p.body}\n</main>\n${footer(content)}\n<!--content:end-->`);
+      .replace(/<!--content:start-->[\s\S]*?<!--content:end-->/, `<!--content:start-->\n${nav()}\n<main>\n${p.body}\n</main>\n${footer(content)}\n<!--content:end-->`)
+      .replace(/<!--boot:start-->[\s\S]*?<!--boot:end-->/, `<!--boot:start-->${bootContact(content)}<!--boot:end-->`);
     const file = p.path === '/' ? path.join(dist, 'index.html') : path.join(dist, `${p.path.slice(1)}.html`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html, 'utf8');

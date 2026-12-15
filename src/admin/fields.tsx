@@ -405,7 +405,7 @@ export const PRODUCT_FIELDS = (categories: string[]): FieldDef[] => [
 
 export const POST_FIELDS: FieldDef[] = [
   { key: 'title', label: 'Title', type: 'text' },
-  { key: 'slug', label: 'URL slug', type: 'slug', from: 'title' },
+  { key: 'slug', label: 'URL slug', type: 'slug', from: 'title', help: 'English letters, numbers and dashes. Needed for Bangla titles.' },
   { key: 'excerpt', label: 'Excerpt', type: 'textarea' },
   { key: 'cover', label: 'Cover image', type: 'image' },
   { key: 'category', label: 'Category', type: 'select', options: ['Guides', 'Materials', 'Space Planning', 'Projects', 'News'], allowCustom: true },
@@ -418,7 +418,7 @@ export const POST_FIELDS: FieldDef[] = [
 
 export const PROJECT_FIELDS: FieldDef[] = [
   { key: 'title', label: 'Project title', type: 'text' },
-  { key: 'slug', label: 'URL slug', type: 'slug', from: 'title' },
+  { key: 'slug', label: 'URL slug', type: 'slug', from: 'title', help: 'English letters, numbers and dashes. Needed for Bangla titles.' },
   { key: 'category', label: 'Type', type: 'select', options: ['Residential', 'Commercial'], allowCustom: true },
   { key: 'location', label: 'Location', type: 'text' },
   { key: 'area', label: 'Area (e.g. 1,450 sft)', type: 'text' },
