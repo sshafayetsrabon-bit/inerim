@@ -42,6 +42,7 @@ npm run images   # write .avif copies of new/changed JPEGs in public/designs{,/s
 - `scripts/build_visualizer.py [--preview]`: local, classical masks (colour similarity, then region growing and a guided filter) from `public/designs/`. Previews go to `.visualizer-preview/`.
 - `scripts/colab_build_visualizer.py` / `inerim_ai_mask_generator.ipynb`: SegFormer + SAM on a Colab GPU, which produces `visualizer-masks.zip`.
 - `scripts/import_colab_masks.py`: unpacks that zip (from the repo root or `~/Downloads`) into the project.
+- `scripts/build_channel_scene.py --src <folder>`: exact masks from the designer's D5 Material ID pass (no AI). It writes `src/lib/scenes.channels.generated.ts`; `src/lib/scenes.ts` merges both generated files into `SCENES`. The "Bedroom Suite" demo room comes from `map/bedroom/Scene 2` in the designer's "Final Design & All Map.zip".
 
 **Path alias.** `@/` maps to the repo root, not `src/`.
 

@@ -17,7 +17,7 @@ import { marked } from 'marked';
 import { SEED } from '../src/lib/seed';
 import type { Content } from '../src/lib/types';
 import { FAQS, PAGE_META, PAIN, PARTNER_TYPES, PROCESS, QC, SERVICE_GROUPS, SIGNATURE_ELEMENTS } from '../src/lib/copy';
-import { SCENES } from '../src/lib/scenes.generated';
+import { SCENES } from '../src/lib/scenes';
 import { intlDigits, phoneList, telHref } from '../src/lib/contact';
 import { SITE, articleLd, breadcrumbs, business, faqPage, graph, packagesCatalog, pageTitle, productLd, projectLd } from '../src/lib/schema';
 
