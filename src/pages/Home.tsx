@@ -12,6 +12,15 @@ import { PageSEO } from '../components/PageSEO';
 import { FAQS, PAGE_META } from '../lib/copy';
 import { faqPage, packagesCatalog } from '../lib/schema';
 import { opt } from '../lib/img';
+import { SCENES } from '../lib/scenes.generated';
+
+// Colour Studio teaser: the island kitchen's base shutters, with their measured luminance (linear → sRGB).
+const TEASER = (() => {
+  const scene = SCENES.find((s) => s.id === 'kitchen-island') ?? SCENES[0];
+  const zone = scene.zones.find((z) => z.id === 'base') ?? scene.zones[0];
+  const y = zone.baseY;
+  return { scene, zone, baseLum: y <= 0.0031308 ? y * 12.92 : 1.055 * y ** (1 / 2.4) - 0.055 };
+})();
 
 const SLIDES = [
   { n: 17, word: 'Contemporary' },
@@ -311,7 +320,7 @@ function StudioTeaser() {
             <Eyebrow className="mb-6">Colour Studio</Eyebrow>
             <SplitText as="h2" text="See your colours before we build" className="text-4xl font-medium leading-[1] md:text-6xl" />
             <p className="mt-6 max-w-md leading-relaxed text-muted">
-              Pick wall paint, upholstery and fabric colours and watch them appear on real INERIM renders. Then download your look
+              Pick colours for kitchen shutters, TV walls, wardrobes and paint, and watch them appear on real INERIM renders. Then download your look
               or send it to our designers.
             </p>
           </div>
@@ -328,10 +337,10 @@ function StudioTeaser() {
         </div>
         <div className="relative">
           <Recolor
-            src="/visualizer/master.jpg"
-            alt="Master bedroom with recoloured walls"
+            src={TEASER.scene.image}
+            alt="Kitchen with recoloured base shutters"
             className="h-full min-h-[360px]"
-            layers={[{ mask: '/visualizer/master-walls.png', color: c?.hex ?? null, baseLum: 0.54 }]}
+            layers={[{ mask: TEASER.zone.mask, color: c?.hex ?? null, baseLum: TEASER.baseLum }]}
           />
           <AnimatePresence mode="wait">
             <motion.span
@@ -341,7 +350,7 @@ function StudioTeaser() {
               exit={{ opacity: 0, y: -10 }}
               className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 text-sm backdrop-blur"
             >
-              <span className="h-6 w-6 rounded-full" style={{ background: c?.hex }} /> Walls in {c?.name}
+              <span className="h-6 w-6 rounded-full" style={{ background: c?.hex }} /> Shutters in {c?.name}
             </motion.span>
           </AnimatePresence>
         </div>

@@ -1,1 +1,0 @@
-import{j as e}from"./index-jr3MrUi_.js";var t=e(`minus`,[[`path`,{d:`M5 12h14`,key:`1ays0h`}]]);export{t};

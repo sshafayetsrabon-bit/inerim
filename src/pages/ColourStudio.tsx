@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowUpRight, Check, Download, Eye, Link2, MousePointerClick, Redo2, RotateCcw, Search, Send, SplitSquareHorizontal, Undo2, X } from 'lucide-react';
 import { useContent } from '../lib/cms';
-import { SCENES } from '../lib/scenes';
+import { SCENES } from '../lib/scenes.generated';
 import { LOOKS, Picks, StudioScene, WOOD_TONES, applyLook, colourDistance, decodePicks, encodePicks, normHex, onColour } from '../lib/studio';
 import { StudioRenderer, loadImage, loadScene } from '../lib/studioRenderer';
 import { Recolor, exportRecolor } from '../components/Recolor';

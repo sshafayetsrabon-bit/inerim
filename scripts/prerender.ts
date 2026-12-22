@@ -17,7 +17,7 @@ import { marked } from 'marked';
 import { SEED } from '../src/lib/seed';
 import type { Content } from '../src/lib/types';
 import { FAQS, PAGE_META, PAIN, PARTNER_TYPES, PROCESS, QC, SERVICE_GROUPS, SIGNATURE_ELEMENTS } from '../src/lib/copy';
-import { SCENES } from '../src/lib/scenes';
+import { SCENES } from '../src/lib/scenes.generated';
 import { intlDigits, phoneList, telHref } from '../src/lib/contact';
 import { SITE, articleLd, breadcrumbs, business, faqPage, graph, packagesCatalog, pageTitle, productLd, projectLd } from '../src/lib/schema';
 
@@ -139,7 +139,7 @@ ${img('/designs/d17.jpg', 'INERIM living room with arch wall, stone cladding and
 ${servicesHtml()}
 ${packagesHtml(c)}
 <section><h2>Shop the pieces behind our rooms</h2>${list(products.filter((p) => p.featured).slice(0, 8).map((p) => `${link(`/shop/${p.slug}`, p.name)}: ${esc(p.summary)}`))}</section>
-<section><h2>Colour Studio</h2><p>Try wall paint, upholstery and fabric colours on real INERIM room renders and see how each colour feels in real light. ${link('/colour-studio', 'Open the Colour Studio')}.</p></section>
+<section><h2>Colour Studio</h2><p>Try colours for kitchen shutters, TV walls, wardrobes and wall paint on real INERIM room renders and see how each colour feels in real light. ${link('/colour-studio', 'Open the Colour Studio')}.</p></section>
 ${processHtml()}
 <section><h2>From the journal</h2>${list(posts.slice(0, 4).map((p) => `${link(`/journal/${p.slug}`, p.title)}: ${esc(p.excerpt)}`))}</section>
 ${faqHtml(FAQS)}`,

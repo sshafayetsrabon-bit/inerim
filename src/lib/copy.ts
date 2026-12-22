@@ -144,6 +144,6 @@ export const PAGE_META = {
   },
   colourStudio: {
     title: 'Colour Studio: try colours on real rooms',
-    description: 'Choose wall paint, upholstery and fabric colours and see them on real INERIM room renders with true light and shadow. Download or share your look.',
+    description: 'Choose colours for kitchen shutters, TV walls, wardrobes, wall panelling and paint, and see them on real INERIM room renders with true light and shadow. Download or share your look.',
   },
 } as const;
