@@ -169,7 +169,7 @@ export default function ColourStudio() {
           {/* ---------------- stage ---------------- */}
           <div className="lg:sticky lg:top-20 lg:self-start">
             {/* Sticky visualizer dock on mobile: stays pinned so user sees real-time changes while picking colours */}
-            <div className="sticky top-14 z-20 -mx-4 bg-paper/95 px-4 pb-2 pt-2 backdrop-blur-md sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <div className="sticky top-14 z-20 -mx-4 bg-paper/95 px-4 pb-2 pt-2 sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:bg-transparent lg:p-0">
               <div className="mx-auto flex w-full justify-center">
                 <Stage
                   ref={stageRef}
@@ -568,7 +568,7 @@ const Stage = function Stage({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="pointer-events-none absolute z-10 flex items-center gap-2 whitespace-nowrap rounded-full bg-white/95 py-1 pl-1 pr-3 text-xs shadow-lg backdrop-blur"
+            className="pointer-events-none absolute z-10 flex items-center gap-2 whitespace-nowrap rounded-full bg-white/95 py-1 pl-1 pr-3 text-xs shadow-lg"
             style={{ left: Math.min(hover.x + 14, (wrap.current?.clientWidth ?? 600) - 190), top: Math.max(8, hover.y - 38) }}
           >
             <span className="h-5 w-5 rounded-full ring-1 ring-black/10" style={{ background: picks[hover.id] ?? 'conic-gradient(#d9d1c4 0 25%, #fff 0 50%, #d9d1c4 0 75%, #fff 0)' }} />
@@ -587,7 +587,7 @@ const Stage = function Stage({
         {scene.zones
           .filter((z) => picks[z.id])
           .map((z) => (
-            <motion.span layout key={z.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-1.5 rounded-full bg-white/90 py-1 pl-1 pr-3 text-[11px] backdrop-blur">
+            <motion.span layout key={z.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-1.5 rounded-full bg-white/90 py-1 pl-1 pr-3 text-[11px]">
               <span className="h-4 w-4 rounded-full ring-1 ring-black/10" style={{ background: picks[z.id]! }} />
               {z.label}: {nameOf(picks[z.id])}
             </motion.span>
@@ -708,7 +708,7 @@ function Palette({
         </div>
       )}
 
-      <div className="mt-4 max-h-[340px] space-y-4 overflow-y-auto pr-1" data-lenis-prevent>
+      <div className="mt-4 max-h-[340px] space-y-4 overflow-y-auto pr-1">
         {grouped.map(([f, cs]) => (
           <div key={f}>
             <p className="mb-2 text-xs text-muted">{f}</p>

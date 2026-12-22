@@ -1,32 +1,27 @@
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { useIsTouch } from './ui';
 
-/** Ring that trails the pointer; grows over links and shows a label over [data-cursor] elements. */
+/**
+ * The system cursor stays as it is. Over [data-cursor] elements a small label bubble ("View", "Open") appears next to
+ * it. The bubble is positioned straight from the pointer event (no spring, no React render per move), so it never lags.
+ */
 export function Cursor() {
   const touch = useIsTouch();
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.5 });
-  const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.5 });
-  const [mode, setMode] = useState<'default' | 'link' | 'label'>('default');
+  const ref = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState('');
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     if (touch) return;
-    // Position follows every move; the hover state only needs checking when the pointer enters a new element.
     const move = (e: PointerEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
+      const el = ref.current;
+      if (el) el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
     };
+    // the label only needs checking when the pointer enters a new element
     const over = (e: PointerEvent) => {
-      const t = e.target as HTMLElement;
-      const lab = t.closest<HTMLElement>('[data-cursor]');
-      if (lab) {
-        setMode('label');
-        setLabel(lab.dataset.cursor || '');
-      } else if (t.closest('a,button,input,label,[role=button]')) setMode('link');
-      else setMode('default');
+      const lab = (e.target as Element | null)?.closest?.<HTMLElement>('[data-cursor]');
+      if (lab) setLabel(lab.dataset.cursor || '');
+      setShown(!!lab);
     };
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerover', over, { passive: true });
@@ -37,25 +32,15 @@ export function Cursor() {
   }, [touch]);
 
   if (touch) return null;
-  const size = mode === 'label' ? 96 : mode === 'link' ? 56 : 14;
   return (
-    <>
-      <motion.div
-        className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border-solid border-white ${
-          mode === 'label' ? '' : 'mix-blend-difference'
+    <div ref={ref} className="pointer-events-none fixed left-0 top-0 z-[90]" style={{ transform: 'translate3d(-200px, -200px, 0)' }} aria-hidden>
+      <div
+        className={`ml-4 mt-4 flex h-16 w-16 items-center justify-center rounded-full bg-teal text-[10px] font-bold uppercase tracking-widest text-white shadow-lg transition-[opacity,scale] duration-200 ease-out ${
+          shown ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
         }`}
-        style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%' }}
-        animate={{
-          width: size,
-          height: size,
-          backgroundColor: mode === 'default' ? 'rgba(255,255,255,1)' : mode === 'label' ? 'rgba(11,120,117,1)' : 'rgba(255,255,255,0)',
-          borderWidth: mode === 'link' ? 1 : 0,
-        }}
-        transition={{ type: 'spring', stiffness: 300, damping: 25 }}
       >
-        {mode === 'label' && <span className="text-[11px] font-bold uppercase tracking-widest text-white">{label}</span>}
-      </motion.div>
-      <style>{`@media (pointer: fine){ *{cursor:none !important} }`}</style>
-    </>
+        {label}
+      </div>
+    </div>
   );
 }

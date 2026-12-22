@@ -32,11 +32,11 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           )}
         </Link>
         <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between">
-          <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium backdrop-blur">{product.category}</span>
+          <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium">{product.category}</span>
           <button
             onClick={() => toggleWish(product.id)}
             aria-label={saved ? 'Remove from saved' : 'Save'}
-            className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/90 backdrop-blur transition-transform hover:scale-110"
+            className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/90 transition-transform hover:scale-110"
           >
             <motion.span animate={saved ? { scale: [1, 1.4, 1] } : {}} transition={{ duration: 0.4 }}>
               <Heart className={`h-4 w-4 ${saved ? 'fill-teal text-teal' : ''}`} />

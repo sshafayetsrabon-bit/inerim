@@ -13,15 +13,9 @@ export const priceLabel = (price: number | null, unit: string) => (price == null
 // wa.me needs bare international digits; the CMS number may contain spaces or a leading 0 ("880 163 242 0060").
 export const whatsappLink = (number: string, text: string) => `https://wa.me/${intlDigits(number)}?text=${encodeURIComponent(text)}`;
 
-type Lenisish = { scrollTo: (t: Element | number, o?: object) => void; stop: () => void; start: () => void };
-export const lenis = () => (window as unknown as { lenis?: Lenisish }).lenis;
-export const scrollToId = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const l = lenis();
-  if (l) l.scrollTo(el, { offset: -90, duration: 1.4 });
-  else el.scrollIntoView({ behavior: 'smooth' });
-};
+/** Native scroll to an element, leaving room for the fixed nav. */
+export const scrollToEl = (el: Element, smooth = true) =>
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: smooth ? 'smooth' : 'auto' });
 
 /** Words rise from behind a mask, one after another. */
 export function SplitText({

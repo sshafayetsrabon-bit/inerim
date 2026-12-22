@@ -348,7 +348,7 @@ function StudioTeaser() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 text-sm backdrop-blur"
+              className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 text-sm"
             >
               <span className="h-6 w-6 rounded-full" style={{ background: c?.hex }} /> Shutters in {c?.name}
             </motion.span>

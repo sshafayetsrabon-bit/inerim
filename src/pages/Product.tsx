@@ -74,7 +74,7 @@ export default function ProductPage() {
                 )}
               </AnimatePresence>
               {live && (
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs">
                   {f ? `Previewing ${f.name}` : 'Live colour preview: pick a fabric'}
                 </span>
               )}

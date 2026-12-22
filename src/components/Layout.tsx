@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useOutlet } from 'react-router';
-import Lenis from 'lenis';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
 import { ArrowUpRight, Heart, MessageCircle, ShoppingBag, X } from 'lucide-react';
 import { useSettings } from '../lib/cms';
 import { useStore } from '../lib/store';
 import { render } from '../lib/seed';
 import { Cursor } from './Cursor';
-import { EASE, Magnetic, lenis, whatsappLink } from './ui';
+import { EASE, Magnetic, whatsappLink } from './ui';
 import { opt } from '../lib/img';
 import { phoneList, telHref } from '../lib/contact';
 
@@ -47,10 +46,13 @@ function Nav() {
   const count = quote.reduce((n, q) => n + q.qty, 0);
 
   useEffect(() => setOpen(false), [loc.pathname]);
+  // runs on every scroll frame, so only touch React state when a value actually flips
   useMotionValueEvent(scrollY, 'change', (v) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setHidden(v > prev && v > 300 && !open);
-    setSolid(v > 30);
+    const h = v > prev && v > 300 && !open;
+    const s = v > 30;
+    if (h !== hidden) setHidden(h);
+    if (s !== solid) setSolid(s);
   });
 
   return (
@@ -59,7 +61,7 @@ function Nav() {
         <Announcement />
         <div
           className={`mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3.5 transition-all duration-500 sm:px-8 ${
-            solid ? 'bg-paper/80 backdrop-blur-xl' : ''
+            solid ? 'bg-paper/95' : ''
           }`}
         >
           <Link to="/" className="text-[22px] font-semibold tracking-[-0.06em]" aria-label="INERIM home">
@@ -120,7 +122,6 @@ function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            data-lenis-prevent
             className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-paper px-5 pb-8 pt-24 sm:px-8 sm:pt-32"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
@@ -320,29 +321,12 @@ export function SiteLayout() {
   const s = useSettings();
   const [shownAt] = useState(() => performance.now());
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const l = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
-    (window as unknown as { lenis: Lenis }).lenis = l;
-    let raf = 0;
-    const loop = (t: number) => {
-      l.raf(t);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      l.destroy();
-      delete (window as unknown as { lenis?: Lenis }).lenis;
-    };
-  }, []);
-
   return (
     <>
       <Cursor />
       <ScrollProgress />
       <Nav />
-      <AnimatePresence mode="wait" onExitComplete={() => (lenis() ? lenis()!.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0))}>
+      <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
         <motion.div key={loc.pathname}>
           <Curtain since={shownAt} />
           <main className="min-h-screen">

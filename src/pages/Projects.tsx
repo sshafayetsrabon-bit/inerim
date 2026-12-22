@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router';
 import { AnimatePresence, LayoutGroup, motion, useScroll, useTransform } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { useContent } from '../lib/cms';
-import { Button, EASE, Eyebrow, PageHeader, Reveal, RevealImage, lenis } from '../components/ui';
+import { Button, EASE, Eyebrow, PageHeader, Reveal, RevealImage, scrollToEl } from '../components/ui';
 import NotFound from './NotFound';
 import { PageSEO } from '../components/PageSEO';
 import { PAGE_META } from '../lib/copy';
@@ -84,9 +84,7 @@ export function ProjectDetail() {
     const t = setTimeout(() => {
       const el = document.getElementById(id);
       if (!el) return;
-      const l = lenis();
-      if (l) l.scrollTo(el, { offset: -90 });
-      else el.scrollIntoView();
+      scrollToEl(el, false);
     }, 900);
     return () => clearTimeout(t);
   }, [slug]);
@@ -177,7 +175,10 @@ export function ProjectDetail() {
 function Lightbox({ box, setBox }: { box: { images: string[]; i: number; title: string } | null; setBox: (b: { images: string[]; i: number; title: string } | null) => void }) {
   useEffect(() => {
     if (!box) return;
-    lenis()?.stop();
+    // lock page scroll behind the lightbox
+    const root = document.documentElement;
+    const prevOverflow = root.style.overflow;
+    root.style.overflow = 'hidden';
     const n = box.images.length;
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setBox(null);
@@ -187,13 +188,13 @@ function Lightbox({ box, setBox }: { box: { images: string[]; i: number; title: 
     window.addEventListener('keydown', key);
     return () => {
       window.removeEventListener('keydown', key);
-      lenis()?.start();
+      root.style.overflow = prevOverflow;
     };
   }, [box]);
   return (
     <AnimatePresence>
       {box && (
-        <motion.div className="fixed inset-0 z-[80] flex flex-col bg-paper/95 backdrop-blur-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div className="fixed inset-0 z-[80] flex flex-col bg-paper/95" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <div className="flex items-center justify-between px-5 py-4">
             <p className="text-lg font-medium">
               {box.title} <span className="text-muted">· {box.i + 1}/{box.images.length}</span>

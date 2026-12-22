@@ -61,7 +61,7 @@ export default function Shop() {
       />
 
       <section className="mx-auto max-w-[1440px] px-4 pb-32 sm:px-8">
-        <div className="sticky top-[68px] z-30 -mx-4 mb-10 bg-paper/85 px-4 py-3 backdrop-blur-xl sm:-mx-8 sm:px-8">
+        <div className="sticky top-[68px] z-30 -mx-4 mb-10 bg-paper/95 px-4 py-3 sm:-mx-8 sm:px-8">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <LayoutGroup id="shop-cats">
               <div className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
